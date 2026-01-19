@@ -30,15 +30,12 @@ const GameCanvas = ({ active, onGameOver }) => {
         }
 
         const gameLoop = () => {
-            // Clear background (White)
             ctx.fillStyle = '#ffffff';
             ctx.fillRect(0, 0, canvas.width, canvas.height);
 
             if (active) {
                 frameCountRef.current++;
                 scoreRef.current = Math.floor(frameCountRef.current / 10);
-
-                // Score (Black)
                 ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
                 ctx.font = '200px sans-serif';
                 ctx.textAlign = 'center';
@@ -50,8 +47,6 @@ const GameCanvas = ({ active, onGameOver }) => {
                     spawnEnemy(canvas.width, canvas.height, false);
                 }
             }
-
-            // Player (Black Circle)
             if (active) {
                 const { x, y, r } = playerRef.current;
                 ctx.beginPath();
@@ -59,13 +54,9 @@ const GameCanvas = ({ active, onGameOver }) => {
                 ctx.fillStyle = '#000000';
                 ctx.fill();
             }
-
-            // Enemies
             enemiesRef.current.forEach((enemy) => {
                 enemy.x += enemy.vx;
                 enemy.y += enemy.vy;
-
-                // Bounce only if moving OUT of bounds
                 if ((enemy.x < 0 && enemy.vx < 0) || (enemy.x > canvas.width && enemy.vx > 0)) {
                     enemy.vx *= -1;
                 }
@@ -88,8 +79,6 @@ const GameCanvas = ({ active, onGameOver }) => {
                     const dy = enemy.y - playerRef.current.y;
                     const dist = Math.sqrt(dx * dx + dy * dy);
 
-                    // Simple circular collision approximation for both shapes to keep it efficient
-                    // For a "perfect" square collision we'd need AABB vs Circle logic but this is fine for "simple minimal"
                     if (dist < enemy.r + playerRef.current.r) {
                         onGameOver(scoreRef.current);
                     }
